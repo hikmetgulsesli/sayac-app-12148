@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Counter - Maximum Limit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c2c6d6",
+                        "secondary-container": "#00b954",
+                        "surface": "#0b1326",
+                        "on-error-container": "#ffdad6",
+                        "background": "#0b1326",
+                        "on-primary-fixed-variant": "#004395",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-fixed-dim": "#4ae176",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#002109",
+                        "outline-variant": "#424754",
+                        "inverse-on-surface": "#283044",
+                        "on-surface": "#dae2fd",
+                        "on-primary-fixed": "#001a42",
+                        "on-tertiary-container": "#5c0008",
+                        "primary-container": "#4d8eff",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "surface-bright": "#31394d",
+                        "surface-container-highest": "#2d3449",
+                        "inverse-primary": "#005ac2",
+                        "on-tertiary": "#68000a",
+                        "surface-tint": "#adc6ff",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-primary": "#002e6a",
+                        "tertiary-container": "#ff5451",
+                        "surface-container-high": "#222a3d",
+                        "on-secondary-fixed-variant": "#005321",
+                        "surface-container-low": "#131b2e",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#2d3449",
+                        "surface-dim": "#0b1326",
+                        "outline": "#8c909f",
+                        "on-error": "#690005",
+                        "on-secondary": "#003915",
+                        "on-primary-container": "#00285d",
+                        "secondary-fixed": "#6bff8f",
+                        "on-secondary-container": "#004119",
+                        "secondary": "#4ae176",
+                        "on-background": "#dae2fd",
+                        "surface-container": "#171f33",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed": "#410004",
+                        "primary": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "tertiary": "#ffb3ad",
+                        "surface-container-lowest": "#060e20",
+                        "primary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "display": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(45, 52, 73, 0.6);
+            backdrop-filter: blur(24px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #adc6ff 0%, #4d8eff 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container relative overflow-x-hidden">
+<!-- Ambient Background Glow -->
+<div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary rounded-full blur-[150px] opacity-[0.03] pointer-events-none"></div>
+<div class="fixed bottom-[-20%] right-[-10%] w-[40%] h-[40%] bg-secondary rounded-full blur-[120px] opacity-[0.04] pointer-events-none"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0b1326]/60 backdrop-blur-xl bg-gradient-to-b from-[#131b2e] to-transparent shadow-[0_10px_30px_rgba(173,198,255,0.05)]">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#adc6ff] uppercase font-headline">KINETIC</div>
+<div class="flex items-center gap-4">
+<button aria-label="Settings" class="text-slate-500 hover:text-white transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button aria-label="Info" class="text-slate-500 hover:text-white transition-colors active:scale-95 transition-transform">
+<span class="material-symbols-outlined">info</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-4 pt-24 pb-32 relative z-10 w-full max-w-5xl mx-auto">
+<!-- Context Area -->
+<div class="w-full flex justify-between items-end mb-12">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded-full text-xs font-label tracking-widest uppercase">Spor</span>
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded-full text-xs font-label tracking-widest uppercase">Günlük</span>
+</div>
+<h1 class="text-2xl md:text-[28px] font-headline font-semibold text-on-surface tracking-tight mt-2">Şınav Hedefi</h1>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-xs font-label tracking-[0.1em] text-outline uppercase">Son Güncelleme</span>
+<span class="text-sm font-body text-on-surface-variant">Az önce</span>
+</div>
+</div>
+<!-- The Monolith (Counter Display) -->
+<div class="w-full relative group">
+<!-- Glow Effect behind the card -->
+<div class="absolute -inset-1 bg-secondary/10 rounded-[20px] blur-xl opacity-50 group-hover:opacity-70 transition duration-500"></div>
+<div class="relative w-full bg-surface-container-high rounded-[12px] p-12 md:p-24 flex flex-col items-center justify-center overflow-hidden border border-outline-variant/15">
+<!-- Inner ambient light -->
+<div class="absolute top-0 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-[80px] -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+<div class="flex flex-col items-center gap-4 relative z-10">
+<!-- Maximum Limit Indicator -->
+<div class="flex items-center gap-2 text-secondary px-4 py-1.5 bg-secondary/10 rounded-full border border-secondary/20 mb-4 shadow-[0_0_20px_rgba(74,225,118,0.1)]">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="text-xs font-label uppercase tracking-widest font-semibold">Maksimum Sınır</span>
+</div>
+<!-- The Count -->
+<div class="text-[80px] md:text-[120px] leading-none font-display font-bold tracking-[-0.03em] text-secondary tabular-nums">
+                        100
+                    </div>
+<div class="text-sm font-label uppercase tracking-[0.2em] text-outline mt-2">Adet</div>
+</div>
+<!-- Toast / Tooltip for disabled state -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 px-4 py-2 bg-surface-container-highest rounded-lg border border-outline-variant/15 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex items-center gap-2 opacity-80">
+<span class="material-symbols-outlined text-outline text-sm">info</span>
+<span class="text-xs font-body text-on-surface-variant">Maksimum sınıra (100) ulaşıldı</span>
+</div>
+</div>
+</div>
+<!-- Controllers -->
+<div class="w-full max-w-md mx-auto mt-12 grid grid-cols-3 gap-4">
+<!-- Decrease -->
+<button class="h-16 flex items-center justify-center bg-surface-container-highest rounded-[8px] text-primary hover:bg-surface-bright active:scale-95 transition-all duration-200 border border-transparent focus:border-primary focus:outline-none">
+<span class="material-symbols-outlined text-[32px]">remove</span>
+</button>
+<!-- Increase (Disabled State) -->
+<button class="h-16 flex items-center justify-center bg-surface-container-highest rounded-[8px] text-outline opacity-40 cursor-not-allowed border border-transparent" disabled="">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- Reset -->
+<button class="h-16 flex items-center justify-center bg-surface-container-highest rounded-[8px] text-error hover:bg-error-container hover:text-on-error-container active:scale-95 transition-all duration-200 border border-transparent focus:border-error focus:outline-none">
+<span class="material-symbols-outlined text-[24px]">restart_alt</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full rounded-t-2xl z-50 bg-[#0b1326]/80 backdrop-blur-2xl border-t border-white/5 shadow-[0_-10px_40px_rgba(173,198,255,0.08)]">
+<div class="flex justify-around items-center p-4 pb-safe">
+<a class="flex flex-col items-center justify-center bg-[#222a3d] text-[#adc6ff] rounded-xl px-4 py-2 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">exposure</span>
+<span class="text-[10px] font-medium tracking-widest uppercase font-label">Counters</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2 hover:bg-[#171f33] active:scale-90 duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="text-[10px] font-medium tracking-widest uppercase font-label">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 px-4 py-2 hover:bg-[#171f33] active:scale-90 duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1">tune</span>
+<span class="text-[10px] font-medium tracking-widest uppercase font-label">Settings</span>
+</a>
+</div>
+</nav>
+</body></html>
